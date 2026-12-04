@@ -7,6 +7,7 @@ import cl.duoc.toyworld.security.UsuarioAutenticado;
 import cl.duoc.toyworld.service.OrdenService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -31,8 +32,8 @@ public class OrdenController {
                     + "sin token (token opcional) es una compra de visitante. Responde 201 con estado \"pagada\" o \"rechazada\".")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Orden creada (pagada o rechazada)"),
-            @ApiResponse(responseCode = "400", description = "Datos inválidos o producto inexistente"),
-            @ApiResponse(responseCode = "409", description = "Producto inactivo o sin stock suficiente")
+            @ApiResponse(responseCode = "400", description = "Datos inválidos o producto inexistente", content = @Content),
+            @ApiResponse(responseCode = "409", description = "Producto inactivo o sin stock suficiente", content = @Content)
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -50,8 +51,8 @@ public class OrdenController {
     @Operation(summary = "Listar todas las órdenes [ADMIN]")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Listado"),
-            @ApiResponse(responseCode = "400", description = "Estado inválido"),
-            @ApiResponse(responseCode = "403", description = "Requiere rol ADMIN")
+            @ApiResponse(responseCode = "400", description = "Estado inválido", content = @Content),
+            @ApiResponse(responseCode = "403", description = "Requiere rol ADMIN", content = @Content)
     })
     @GetMapping
     public List<OrdenResponse> listar(
@@ -65,7 +66,7 @@ public class OrdenController {
     @Operation(summary = "Detalle de una orden", description = "El ADMIN ve cualquiera; el cliente solo las suyas.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Encontrada"),
-            @ApiResponse(responseCode = "404", description = "No existe o no es tuya")
+            @ApiResponse(responseCode = "404", description = "No existe o no es tuya", content = @Content)
     })
     @GetMapping("/{id}")
     public OrdenResponse buscarPorId(@Parameter(example = "1") @PathVariable Long id,
@@ -77,10 +78,10 @@ public class OrdenController {
             description = "Anular una orden pagada devuelve el stock; marcar como pagada lo descuenta.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Estado actualizado"),
-            @ApiResponse(responseCode = "400", description = "Estado inválido"),
-            @ApiResponse(responseCode = "403", description = "Requiere rol ADMIN"),
-            @ApiResponse(responseCode = "404", description = "No existe"),
-            @ApiResponse(responseCode = "409", description = "Stock insuficiente para marcarla como pagada")
+            @ApiResponse(responseCode = "400", description = "Estado inválido", content = @Content),
+            @ApiResponse(responseCode = "403", description = "Requiere rol ADMIN", content = @Content),
+            @ApiResponse(responseCode = "404", description = "No existe", content = @Content),
+            @ApiResponse(responseCode = "409", description = "Stock insuficiente para marcarla como pagada", content = @Content)
     })
     @PatchMapping("/{id}/estado")
     public OrdenResponse cambiarEstado(@Parameter(example = "1") @PathVariable Long id,

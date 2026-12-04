@@ -7,6 +7,7 @@ import cl.duoc.toyworld.security.UsuarioAutenticado;
 import cl.duoc.toyworld.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
@@ -31,9 +32,9 @@ public class AuthController {
     @SecurityRequirements
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Login correcto"),
-            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
-            @ApiResponse(responseCode = "401", description = "Correo o contraseña incorrectos"),
-            @ApiResponse(responseCode = "403", description = "Cuenta desactivada")
+            @ApiResponse(responseCode = "400", description = "Datos inválidos", content = @Content),
+            @ApiResponse(responseCode = "401", description = "Correo o contraseña incorrectos", content = @Content),
+            @ApiResponse(responseCode = "403", description = "Cuenta desactivada", content = @Content)
     })
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest req) {
@@ -44,8 +45,8 @@ public class AuthController {
     @SecurityRequirements
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Cuenta creada"),
-            @ApiResponse(responseCode = "400", description = "Datos inválidos (ej: RUN con dígito verificador incorrecto)"),
-            @ApiResponse(responseCode = "409", description = "Correo o RUN ya registrado")
+            @ApiResponse(responseCode = "400", description = "Datos inválidos (ej: RUN con dígito verificador incorrecto)", content = @Content),
+            @ApiResponse(responseCode = "409", description = "Correo o RUN ya registrado", content = @Content)
     })
     @PostMapping("/registro")
     @ResponseStatus(HttpStatus.CREATED)
@@ -59,7 +60,7 @@ public class AuthController {
     @SecurityRequirements
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Tokens renovados"),
-            @ApiResponse(responseCode = "401", description = "Refresh token inválido, expirado o ya utilizado")
+            @ApiResponse(responseCode = "401", description = "Refresh token inválido, expirado o ya utilizado", content = @Content)
     })
     @PostMapping("/refresh")
     public AuthResponse refresh(@Valid @RequestBody RefreshRequest req) {
@@ -86,7 +87,7 @@ public class AuthController {
     @Operation(summary = "Actualizar mi perfil", description = "Nombre, teléfono, dirección y opcionalmente la contraseña.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Perfil actualizado"),
-            @ApiResponse(responseCode = "400", description = "Datos inválidos o contraseña actual incorrecta")
+            @ApiResponse(responseCode = "400", description = "Datos inválidos o contraseña actual incorrecta", content = @Content)
     })
     @PutMapping("/me")
     public UsuarioResponse actualizarPerfil(@Parameter(hidden = true) @AuthenticationPrincipal UsuarioAutenticado usuario,
