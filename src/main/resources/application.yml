@@ -1,0 +1,50 @@
+# Los valores sensibles se leen de variables de entorno.
+# Lo que va después de ":" es el valor por defecto, SOLO para desarrollo local.
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: toyworld-api
+  datasource:
+    # MySQL en el puerto 3307 (el 3306 suele estar ocupado en los PCs de Duoc)
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:toyworld}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update   # en producción usar "validate" + migraciones (Flyway)
+    open-in-view: false
+    show-sql: false
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /swagger-ui.html
+    operations-sorter: method
+    display-request-duration: true
+  default-produces-media-type: application/json
+
+app:
+  jwt:
+    # Clave para firmar los tokens: mínimo 32 caracteres. Si se deja vacía se genera una al azar
+    # en cada arranque (sirve para desarrollo, pero invalida los tokens al reiniciar).
+    secret: ${JWT_SECRET:}
+    # Vida del access token (JWT) en minutos
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:30}
+    # Vida del refresh token en días (sirve para renovar el access token sin volver a loguearse)
+    refresh-expiration-days: ${JWT_REFRESH_DAYS:7}
+  cors:
+    # Orígenes permitidos separados por coma (el frontend React corre en Vite, puerto 5173)
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  seed:
+    admin-email: ${ADMIN_EMAIL:admin@toyworld.cl}
+    admin-password: ${ADMIN_PASSWORD:Admin1234}
+    user-email: ${DEMO_USER_EMAIL:alagos@example.com}
+    user-password: ${DEMO_USER_PASSWORD:Cliente123}
